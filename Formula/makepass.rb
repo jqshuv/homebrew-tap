@@ -23,7 +23,15 @@ class Makepass < Formula
   end
 
   def install
-    bin.install "makepass"
+    # Erkennt, welches OS/Architektur aktiv ist, und installiert das spezifische Binary als "simple-password-gen"
+    if OS.mac?
+      binary_name = Hardware::CPU.arm? ? "makepass-darwin-arm64" : "makepass-darwin-x64"
+    elsif OS.linux?
+      binary_name = Hardware::CPU.arm? ? "makepass-linux-arm64" : "makepass-linux-x64"
+    end
+
+    # Installiert das plattformspezifische File und benennt es für den User in "simple-password-gen" um
+    bin.install binary_name => "makepass"
   end
 
   test do
