@@ -1,4 +1,4 @@
-class MakePass < Formula
+class Makepass < Formula
   desc "Generate random passwords"
   homepage "https://github.com/jqshuv/makepass"
   license "MIT"
